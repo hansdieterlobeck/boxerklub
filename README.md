@@ -76,9 +76,16 @@ and a 1440px viewport.
 
 ### Global classes
 
-Reusable component classes built on the tokens above, defined in
-`style.css`. Add them as **Additional CSS Classes** to any Elementor
-widget/container to apply them:
+Reusable component classes built on the tokens above, defined as plain
+CSS in `style.css` — **not** Elementor v4's native "Global Classes" panel
+(Site Settings → Global Classes), which is a separate system with its own
+editor UI and data format. Classes defined here don't show up there and
+can't be picked from that panel.
+
+To apply one, select the element in Elementor, open the **Advanced** tab,
+and type the class name into the **CSS Classes** field (a free-text field
+on every element, independent of the Global Classes panel) — e.g. `card`,
+or `card card-compact` to combine two:
 
 | Class               | Used on                                     | Notes                                      |
 | -------------------- | -------------------------------------------- | -------------------------------------------- |
