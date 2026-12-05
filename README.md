@@ -123,11 +123,14 @@ widget/container to apply them:
 
 WordPress core is installed into `/wp` (composer, git-ignored); only `wp-content` is tracked in this repository, and within it only the custom `boxerklub` theme — plugins and the parent theme come from Composer, not git.
 
+6. Import the starter content (placeholder pages, header/footer templates, nav menu) — see [`starter-kit/README.md`](starter-kit/README.md).
+
 ## Directory structure
 
 ```
 composer.json              # WordPress core + Elementor + Hello Elementor via wpackagist
 docker-compose.yml         # WordPress, MySQL, WP-CLI containers for local dev
+starter-kit/                # Elementor kit export with placeholder pages/templates (see its README)
 wp-content/
   themes/boxerklub/        # Custom child theme of Hello Elementor, wired for Elementor
 ```
