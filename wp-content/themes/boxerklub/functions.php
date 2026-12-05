@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BOXERKLUB_VERSION', '1.1.0' );
+define( 'BOXERKLUB_VERSION', '2.0.0' );
 
 /**
  * Enqueue parent (Hello Elementor) and child stylesheets.
@@ -88,22 +88,37 @@ function boxerklub_seed_elementor_kit_variables() {
 			[
 				'_id'   => 'boxerklub-primary',
 				'title' => 'Boxerklub Primary',
-				'color' => '#D91E2B',
+				'color' => '#1C244B',
 			],
 			[
-				'_id'   => 'boxerklub-dark',
-				'title' => 'Boxerklub Dark',
-				'color' => '#111111',
+				'_id'   => 'boxerklub-secondary',
+				'title' => 'Boxerklub Secondary',
+				'color' => '#2C2C2C',
 			],
 			[
-				'_id'   => 'boxerklub-light',
-				'title' => 'Boxerklub Light',
-				'color' => '#F5F5F5',
+				'_id'   => 'boxerklub-text',
+				'title' => 'Boxerklub Text',
+				'color' => '#324A6D',
 			],
 			[
 				'_id'   => 'boxerklub-accent',
 				'title' => 'Boxerklub Accent',
-				'color' => '#C9A227',
+				'color' => '#467FF7',
+			],
+			[
+				'_id'   => 'boxerklub-background',
+				'title' => 'Boxerklub Background',
+				'color' => '#FFFFFF',
+			],
+			[
+				'_id'   => 'boxerklub-background-accent',
+				'title' => 'Boxerklub Background Accent',
+				'color' => '#F3F5F8',
+			],
+			[
+				'_id'   => 'boxerklub-transparent',
+				'title' => 'Boxerklub Transparent',
+				'color' => '#00000000',
 			],
 		];
 		$dirty = true;
@@ -115,14 +130,14 @@ function boxerklub_seed_elementor_kit_variables() {
 				'_id'                    => 'boxerklub-heading',
 				'title'                  => 'Boxerklub Heading',
 				'typography_typography'  => 'custom',
-				'typography_font_family' => 'Oswald',
-				'typography_font_weight' => '700',
+				'typography_font_family' => 'Poppins',
+				'typography_font_weight' => '600',
 			],
 			[
 				'_id'                    => 'boxerklub-body',
 				'title'                  => 'Boxerklub Body',
 				'typography_typography'  => 'custom',
-				'typography_font_family' => 'Roboto',
+				'typography_font_family' => 'Poppins',
 				'typography_font_weight' => '400',
 			],
 		];
