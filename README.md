@@ -93,6 +93,7 @@ or `card card-compact` to combine two:
 | `card-media`         | Image/video inside a `card`                  | Bleeds to the card's edges                 |
 | `card-compact`       | Card container, combined with `card`         | Tighter padding/gap variant                |
 | `card-person`        | Portrait image inside a `card`               | Circular avatar (trainer/boxer profiles)   |
+| `button-primary`     | Button widget                                | Filled button in accent, darkens on hover  |
 | `button-secondary`   | Button widget                                | Outline button in primary, fills on hover  |
 | `form-field`         | Input / textarea / select                    | Focus ring in the accent color             |
 | `nav-link`           | Primary menu item                            | Hover state in the accent color            |

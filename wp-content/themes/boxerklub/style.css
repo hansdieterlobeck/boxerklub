@@ -137,6 +137,27 @@ a {
 	border: 2px solid var( --boxerklub-color-background-accent );
 }
 
+.button-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var( --boxerklub-space-2xs );
+	padding: var( --boxerklub-space-xs ) var( --boxerklub-space-m );
+	background-color: var( --boxerklub-color-accent );
+	color: var( --boxerklub-color-background );
+	border: 2px solid var( --boxerklub-color-accent );
+	border-radius: var( --boxerklub-radius-m );
+	font-family: var( --boxerklub-font-heading );
+	font-weight: 600;
+	text-transform: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.button-primary:hover {
+	background-color: var( --boxerklub-color-primary );
+	border-color: var( --boxerklub-color-primary );
+}
+
 .button-secondary {
 	display: inline-flex;
 	align-items: center;
