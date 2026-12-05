@@ -58,10 +58,54 @@ function boxerklub_require_elementor_notice() {
 }
 add_action( 'admin_notices', 'boxerklub_require_elementor_notice' );
 
-/*
- * The design system (colors, typography, spacing, card/button/form/nav
- * styles) is maintained natively in Elementor's Site Settings > Variables
- * and Global Classes panels on the live site — there is no theme-side
- * seeding step. See design-system-export/README.md for the authoritative,
- * versioned snapshot of those Variables and Global Classes.
+/**
+ * Seed the active Elementor Kit with the real Boxerklub Variables (colors,
+ * typography, spacing, radius, sizes) the first time the theme is
+ * activated, so a fresh install isn't left without any design tokens.
+ *
+ * `global-variables.json` is a bundled copy of this site's actual
+ * `_elementor_global_variables` Kit postmeta (see design-system-export/
+ * at the repo root for the full, documented snapshot including the
+ * Global Classes that reference these Variables by id). Never overwrites
+ * existing Variables data, so edits made in the editor are left alone.
+ *
+ * Global Classes themselves are not seeded here — they're a separate,
+ * post-based Elementor mechanism; import design-system-export/ manually
+ * as documented there.
  */
+function boxerklub_seed_elementor_global_variables() {
+	if ( ! did_action( 'elementor/loaded' ) || ! class_exists( '\Elementor\Plugin' ) ) {
+		return;
+	}
+
+	$kit_id = get_option( 'elementor_active_kit' );
+
+	if ( ! $kit_id ) {
+		return;
+	}
+
+	$existing = get_post_meta( $kit_id, '_elementor_global_variables', true );
+
+	if ( ! empty( $existing ) && ! empty( $existing['data'] ) ) {
+		return;
+	}
+
+	$json_path = __DIR__ . '/global-variables.json';
+
+	if ( ! file_exists( $json_path ) ) {
+		return;
+	}
+
+	$variables = json_decode( file_get_contents( $json_path ), true );
+
+	if ( ! is_array( $variables ) || empty( $variables['data'] ) ) {
+		return;
+	}
+
+	update_post_meta( $kit_id, '_elementor_global_variables', $variables );
+
+	if ( isset( \Elementor\Plugin::$instance->files_manager ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+}
+add_action( 'after_switch_theme', 'boxerklub_seed_elementor_global_variables' );

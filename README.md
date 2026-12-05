@@ -25,6 +25,14 @@ on `:root` (e.g. `var(--color-primary, #17658a)`), each with a static
 fallback so non-Elementor markup (like `index.php`'s fallback loop) still
 renders correctly before Elementor has compiled the Kit's CSS.
 
+On first activation, `boxerklub_seed_elementor_global_variables()` in
+`functions.php` writes the bundled `wp-content/themes/boxerklub/global-variables.json`
+(a copy of the real `_elementor_global_variables` Kit postmeta) into the
+active Kit, so a fresh install gets the real Variables without a manual
+import step — but never overwrites them if the Kit already has any.
+**Global Classes are not seeded this way** — import `design-system-export/`
+manually as documented there.
+
 ## Local setup
 
 1. Copy the environment file and adjust if needed:
